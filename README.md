@@ -86,7 +86,12 @@ Password for all: **password**
 - **Auth:** `POST /auth/login`, `GET /auth/me`
 - **Registrations:** `GET/POST /api/registrations`, `PATCH /api/registrations/{id}`
 - **Applications:** `GET/POST /api/applications`, prelim/detailed/workflow endpoints, `DELETE /api/applications/{id}`
+- **Application files:** `POST /api/applications/{id}/files` (multipart), `GET /api/applications/{id}/files`, `GET /api/files/{fileId}/download`, `DELETE /api/files/{fileId}`
 - **Meetings:** `GET/POST /api/meetings`, `PATCH /api/meetings/{id}`, `POST /api/meetings/{id}/votes`
 - **Public:** `GET /api/public/data`
+
+## File uploads
+
+Uploaded files are stored on disk under **`vdf.files.storage-path`** (default `./data/vdf-uploads`). Override with `VDF_FILES_STORAGE_PATH`. Each file is stored with a UUID filename; metadata (application id, scope, label, original name) is stored in the `application_file` table. Max file size is 25MB (Spring `spring.servlet.multipart`).
 
 See Swagger UI or `vdf-ui/docs/spring-boot-jwt-backend-approach.md` for full contract.

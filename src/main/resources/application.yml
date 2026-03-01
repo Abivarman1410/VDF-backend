@@ -18,12 +18,19 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 25MB
+      max-request-size: 25MB
 
 server:
   port: ${SERVER_PORT:8080}
 
 # JWT and CORS (override in prod via env)
 vdf:
+  files:
+    storage-path: ${VDF_FILES_STORAGE_PATH:./data/vdf-uploads}
   jwt:
     secret: ${VDF_JWT_SECRET:a-string-secret-at-least-256-bits-long}
     access-token-validity-minutes: ${VDF_JWT_ACCESS_VALIDITY:60}
