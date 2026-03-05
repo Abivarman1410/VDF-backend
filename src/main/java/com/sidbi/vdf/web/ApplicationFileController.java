@@ -78,6 +78,12 @@ public class ApplicationFileController {
             return ResponseEntity.badRequest().build();
         }
         ApplicationFile saved = fileStorageService.save(applicationId, scope, label, file, user);
+        if ("icvd".equalsIgnoreCase(scope) && "note".equalsIgnoreCase(label != null ? label : "")) {
+            applicationService.updateIcvdNote(applicationId, java.util.Map.of(
+                "id", saved.getId().toString(),
+                "originalName", saved.getOriginalName() != null ? saved.getOriginalName() : "icvd-note"
+            ));
+        }
         return ResponseEntity.ok(toDto(saved));
     }
 
