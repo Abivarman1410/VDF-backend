@@ -56,7 +56,7 @@ public class WorkflowEngine {
         map(WorkflowAction.recommend_rejection, WorkflowStep.detailed_checker_review),
         map(WorkflowAction.recommend_pursual, WorkflowStep.detailed_checker_review),
         map(WorkflowAction.reject_final, WorkflowStep.detailed_rejected),
-        map(WorkflowAction.recommend_icvd, WorkflowStep.icvd_maker_review),
+        map(WorkflowAction.recommend_icvd, WorkflowStep.icvd_convenor_scheduling),
         map(WorkflowAction.recommend_ccic, WorkflowStep.ccic_maker_refine),
         map(WorkflowAction.icvd_maker_forward, WorkflowStep.icvd_checker_review),
         map(WorkflowAction.icvd_checker_assign_convenor, WorkflowStep.icvd_convenor_scheduling),
