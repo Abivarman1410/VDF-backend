@@ -125,6 +125,14 @@ public class ApplicationService {
     }
 
     @Transactional
+    public void updateCcicNote(UUID applicationId, Map<String, Object> ccicNote) {
+        Application app = getById(applicationId);
+        app.setCcicNote(ccicNote);
+        app.setUpdatedAt(Instant.now());
+        applicationRepository.save(app);
+    }
+
+    @Transactional
     public void delete(UUID id) {
         if (!applicationRepository.existsById(id)) {
             throw new IllegalArgumentException("Application not found: " + id);

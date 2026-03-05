@@ -84,6 +84,12 @@ public class ApplicationFileController {
                 "originalName", saved.getOriginalName() != null ? saved.getOriginalName() : "icvd-note"
             ));
         }
+        if ("ccic".equalsIgnoreCase(scope) && "note".equalsIgnoreCase(label != null ? label : "")) {
+            applicationService.updateCcicNote(applicationId, java.util.Map.of(
+                "id", saved.getId().toString(),
+                "originalName", saved.getOriginalName() != null ? saved.getOriginalName() : "ccic-memo"
+            ));
+        }
         return ResponseEntity.ok(toDto(saved));
     }
 
